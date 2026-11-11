@@ -1,0 +1,42 @@
+﻿versao;dimensao;verificacao;registros_avaliados;violacoes;conformidade_%;situacao
+V1;Completude;Item sem produto e sem serviço;3000;0;100.0;OK
+V2;Completude;Item sem produto e sem serviço;3000;0;100.0;OK
+V1;Consistência;Item com produto e serviço ao mesmo tempo;3000;0;100.0;OK
+V2;Consistência;Item com produto e serviço ao mesmo tempo;3000;0;100.0;OK
+V1;Precisão;Chave de acesso fora do padrão de 44 dígitos;1000;0;100.0;OK
+V2;Precisão;Chave de acesso fora do padrão de 44 dígitos;1000;0;100.0;OK
+V1;Precisão;ICMS do item diferente de base x alíquota;3000;0;100.0;OK
+V2;Precisão;ICMS do item diferente de base x alíquota;3000;0;100.0;OK
+V1;Precisão;PIS do item diferente de (valor - ICMS) x alíquota;3000;0;100.0;OK
+V2;Precisão;PIS do item diferente de (valor - ICMS) x alíquota;3000;0;100.0;OK
+V1;Consistência;ICMS da nota diferente da soma dos itens;1000;0;100.0;OK
+V2;Consistência;ICMS da nota diferente da soma dos itens;1000;0;100.0;OK
+V1;Consistência;Débitos da apuração do ICMS diferentes das saídas do mês;24;0;100.0;OK
+V2;Consistência;Débitos da apuração do ICMS diferentes das saídas do mês;24;0;100.0;OK
+V2;Completude;Empresa sem código IBGE;1;0;100.0;OK
+V2;Completude;Cliente sem código IBGE;200;0;100.0;OK
+V2;Completude;Nota sem regime aplicado ou ano de competência;1000;0;100.0;OK
+V2;Completude;Item de 2026 sem cClassTrib;1487;0;100.0;OK
+V2;Completude;Item de 2026 sem município de destino;1487;0;100.0;OK
+V2;Completude;cClassTrib sem artigo da LC 214/2025 informado;173;2;98.84;FALHA
+V2;Completude;Crédito utilizado sem data de utilização;300;0;100.0;OK
+V2;Consistência;Cliente com município inexistente;200;0;100.0;OK
+V2;Consistência;Item com município de destino inexistente;3000;0;100.0;OK
+V2;Consistência;Crédito com município de origem inexistente;300;0;100.0;OK
+V2;Consistência;Alíquota IBS total diferente de estadual + municipal;3000;0;100.0;OK
+V2;Consistência;IBS da nota diferente da soma dos itens;1000;0;100.0;OK
+V2;Consistência;CBS da nota diferente da soma dos itens;1000;0;100.0;OK
+V2;Consistência;Imposto Seletivo cobrado em item não sujeito;3000;0;100.0;OK
+V2;Consistência;Item de 2026 com cClassTrib diferente do produto;1487;0;100.0;OK
+V2;Consistência;Crédito de IBS originado de nota de saída;300;0;100.0;OK
+V2;Consistência;Split payment de nota não autorizada;250;0;100.0;OK
+V2;Consistência;Débitos de IBS da apuração diferentes das saídas do mês;12;0;100.0;OK
+V2;Consistência;Créditos de IBS da apuração diferentes dos créditos registrados;12;0;100.0;OK
+V2;Precisão;IBS do item diferente de base x alíquota;3000;0;100.0;OK
+V2;Precisão;CBS do item diferente de base x alíquota;3000;0;100.0;OK
+V2;Precisão;Crédito diferente do IBS do item de origem;300;0;100.0;OK
+V2;Precisão;Retenção do split acima do IBS/CBS da nota;250;0;100.0;OK
+V2;Atualidade;Regime aplicado incompatível com o ano de competência;1000;0;100.0;OK
+V2;Atualidade;Alíquota de CBS diferente da vigente na data da nota;1487;0;100.0;OK
+V2;Atualidade;Alíquota de IBS diferente da referência vigente do município;1487;0;100.0;OK
+V2;Atualidade;Município com vigências sobrepostas;5571;0;100.0;OK

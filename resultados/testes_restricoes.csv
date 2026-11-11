@@ -1,0 +1,15 @@
+﻿versao;teste;propriedade;resultado;mensagem_mysql
+V1;Item com produto e serviço ao mesmo tempo;Consistência (CHECK);rejeitado;3819: Check constraint 'chk_item_produto_ou_servico' is violated.
+V2;Item com produto e serviço ao mesmo tempo;Consistência (CHECK);rejeitado;3819: Check constraint 'chk_item_produto_ou_servico' is violated.
+V1;Item ligado a nota fiscal inexistente;Consistência (FK);rejeitado;1452: Cannot add or update a child row: a foreign key constraint fails (`fiscal_pre_reforma`.`item_nota_fiscal`, CONSTRAINT `fk_item_nota_fiscal` FOREIGN KEY (`id_nota_fiscal`) REFERENCES `nota_fiscal` (`id_nota_fiscal`) ON DELETE CASCADE ON UPDATE CASCADE)
+V2;Item ligado a nota fiscal inexistente;Consistência (FK);rejeitado;1452: Cannot add or update a child row: a foreign key constraint fails (`fiscal_pos_reforma`.`item_nota_fiscal`, CONSTRAINT `fk_item_nota_fiscal` FOREIGN KEY (`id_nota_fiscal`) REFERENCES `nota_fiscal` (`id_nota_fiscal`) ON DELETE CASCADE ON UPDATE CASCADE)
+V1;Nota com chave de acesso duplicada;Consistência (UNIQUE);rejeitado;1062: Duplicate entry '42250115974832000186550010000000011616950607' for key 'nota_fiscal.uk_nota_chave_acesso'
+V2;Nota com chave de acesso duplicada;Consistência (UNIQUE);rejeitado;1062: Duplicate entry '42250115974832000186550010000000011616950607' for key 'nota_fiscal.uk_nota_chave_acesso'
+V2;Cliente sem município (código IBGE nulo);Consistência (NOT NULL);rejeitado;1048: Column 'codigo_ibge' cannot be null
+V2;Cliente com município inexistente;Consistência (FK);rejeitado;1452: Cannot add or update a child row: a foreign key constraint fails (`fiscal_pos_reforma`.`cliente`, CONSTRAINT `fk_cliente_municipio` FOREIGN KEY (`codigo_ibge`) REFERENCES `municipio` (`codigo_ibge`))
+V2;Produto com cClassTrib inexistente;Consistência (FK);rejeitado;1452: Cannot add or update a child row: a foreign key constraint fails (`fiscal_pos_reforma`.`produto`, CONSTRAINT `fk_produto_classificacao_tributaria` FOREIGN KEY (`codigo_class_trib`) REFERENCES `classificacao_tributaria` (`codigo`))
+V2;Split com retenção maior que o valor pago;Consistência (CHECK);rejeitado;3819: Check constraint 'chk_split_retencao' is violated.
+V2;Crédito de IBS com valor negativo;Consistência (CHECK);rejeitado;3819: Check constraint 'chk_credito_valor' is violated.
+V2;Município com fim de vigência antes do início;Consistência (CHECK);rejeitado;3819: Check constraint 'chk_municipio_vigencia' is violated.
+V1;Nota válida + item inválido na mesma transação;Atomicidade (ROLLBACK);preservada (nada gravado);
+V2;Nota válida + item inválido na mesma transação;Atomicidade (ROLLBACK);preservada (nada gravado);

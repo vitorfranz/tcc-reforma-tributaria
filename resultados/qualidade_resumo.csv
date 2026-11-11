@@ -1,0 +1,8 @@
+﻿versao;dimensao;verificacoes;registros_avaliados;violacoes;conformidade_%
+V1;Completude;1;3000;0;100.0
+V1;Consistência;3;4024;0;100.0
+V1;Precisão;3;7000;0;100.0
+V2;Atualidade;4;9545;0;100.0
+V2;Completude;8;7648;2;99.97
+V2;Consistência;15;17585;0;100.0
+V2;Precisão;7;13550;0;100.0
