@@ -1,0 +1,9 @@
+﻿tabela;registros_pre;registros_pos;atributos_comparados;registros_divergentes;colunas_divergentes;so_na_pre;so_na_pos;integridade
+apuracao_icms;24;24;10;0;-;0;0;preservada
+apuracao_pis_cofins;24;24;11;0;-;0;0;preservada
+cliente;200;200;15;0;-;0;0;preservada
+empresa;1;1;17;1;atualizado_em (1);0;0;preservada (só coluna de auditoria alterada)
+item_nota_fiscal;3000;3000;25;0;-;0;0;preservada
+nota_fiscal;1000;1000;24;0;-;0;0;preservada
+produto;100;100;11;0;-;0;0;preservada
+servico;30;30;9;0;-;0;0;preservada

@@ -1,5 +1,5 @@
 ﻿versao;entidades;atributos;atributos_obrigatorios;chaves_primarias;chaves_estrangeiras;restricoes_unique;restricoes_check
 Versão 1 (pré-reforma);8;122;111;8;7;9;1
-Versão 2 (pós-reforma);14;195;167;14;16;11;5
-Variação absoluta;6;73;56;6;9;2;4
-Variação (%);+75.0%;+59.8%;+50.5%;+75.0%;+128.6%;+22.2%;+400.0%
+Versão 2 (pós-reforma);16;200;171;16;20;11;8
+Variação absoluta;8;78;60;8;13;2;7
+Variação (%);+100.0%;+63.9%;+54.1%;+100.0%;+185.7%;+22.2%;+700.0%

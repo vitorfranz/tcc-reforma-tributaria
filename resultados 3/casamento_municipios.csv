@@ -1,0 +1,7 @@
+﻿variante,alterados,casaram,nao_casaram,taxa_nao_casamento_%
+Sem acento (Sao Paulo),25,25,0,0.0
+Caixa alta (SÃO PAULO),25,25,0,0.0
+Espaço no fim ('Recife '),25,0,25,100.0
+Abreviação (S. Paulo),25,0,25,100.0
+Cidade com UF (Recife/PE),25,0,25,100.0
+Erro de digitação (Recfie),25,0,25,100.0

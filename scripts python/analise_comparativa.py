@@ -5,14 +5,16 @@ from pathlib import Path
 import mysql.connector
 import pandas as pd
 
-PRE = "fiscal_pre_reforma"
-POS = "fiscal_pos_reforma"
+PRE = os.getenv("DB_PRE", "fiscal_pre_reforma")
+POS = os.getenv("DB_POS", "fiscal_pos_reforma")  # ex.: set DB_POS=fiscal_teste_v16
 ANO_TRANSICAO = 2026
 TOL = 0.01  # tolerância de arredondamento em R$
 PASTA = Path(__file__).resolve().parent / "resultados"
 
 
+# =========================================================================== #
 # Conexão
+# =========================================================================== #
 def conectar(banco: str):
     for v in ("DB_USER", "DB_PASSWORD"):
         if not os.getenv(v):
@@ -44,8 +46,9 @@ def existe_tabela(conn, banco: str, tabela: str) -> bool:
                               "WHERE TABLE_SCHEMA=%s AND TABLE_NAME=%s", (banco, tabela)))
 
 
-
-# 1.2. Estrutura
+# =========================================================================== #
+# 1–2. Estrutura
+# =========================================================================== #
 def colunas(conn, banco):
     return df(conn, """
         SELECT TABLE_NAME AS tabela, COLUMN_NAME AS atributo, COLUMN_TYPE AS tipo,
@@ -140,7 +143,9 @@ def historico_flyway(conns) -> pd.DataFrame:
     return pd.concat(partes, ignore_index=True) if partes else pd.DataFrame()
 
 
+# =========================================================================== #
 # 4. Equivalência dos dados antigos (integridade pós-migração)
+# =========================================================================== #
 AUDITORIA = {"atualizado_em"}  # colunas preenchidas automaticamente pelo MySQL
 
 
@@ -182,7 +187,9 @@ def equivalencia_dados(conn, cols) -> pd.DataFrame:
     return pd.DataFrame(linhas)
 
 
+# =========================================================================== #
 # 5. Cobertura: o que cada versão consegue registrar das operações de 2026
+# =========================================================================== #
 COBERTURA = [
     ("Itens de 2026 com CBS calculada", "item_nota_fiscal", "aliquota_cbs",
      "i.aliquota_cbs > 0"),
@@ -227,7 +234,9 @@ def cobertura_reforma(conns, cols) -> pd.DataFrame:
     return pd.DataFrame(linhas)
 
 
+# =========================================================================== #
 # 6. Qualidade dos dados: (verificação, dimensão, alcance, tabela, violação)
+# =========================================================================== #
 AUT_2026 = (f"JOIN nota_fiscal n ON n.id_nota_fiscal = i.id_nota_fiscal "
             f"AND YEAR(n.data_emissao) = {ANO_TRANSICAO} AND n.status = 'AUTORIZADA'")
 
@@ -344,17 +353,30 @@ QUALIDADE = [
      "NOT (i.aliquota_cbs <=> (SELECT a.aliquota FROM aliquota_cbs a "
      "WHERE DATE(n.data_emissao) BETWEEN a.vigente_de AND COALESCE(a.vigente_ate, '9999-12-31') "
      "LIMIT 1))"),
-    ("Alíquota de IBS diferente da referência vigente do município", "Atualidade", "pos",
+    # V15/V16: alíquota do IBS separada em estadual (aliquota_ibs_uf) e municipal
+    # (aliquota_ibs_municipal), cada uma com vigência própria
+    ("Alíquota estadual do IBS diferente da vigente na UF de destino", "Atualidade", "pos",
      "item_nota_fiscal i", AUT_2026,
-     "NOT (i.aliquota_ibs_total <=> (SELECT m.aliquota_ibs_ref FROM municipio m "
-     "WHERE m.codigo_ibge = i.codigo_ibge_destino "
-     "AND DATE(n.data_emissao) BETWEEN m.vigente_de AND COALESCE(m.vigente_ate, '9999-12-31') "
+     "NOT (i.aliquota_ibs_estado <=> (SELECT a.aliquota FROM aliquota_ibs_uf a "
+     "JOIN municipio m ON m.uf = a.uf WHERE m.codigo_ibge = i.codigo_ibge_destino "
+     "AND DATE(n.data_emissao) BETWEEN a.vigente_de AND COALESCE(a.vigente_ate, '9999-12-31') "
      "LIMIT 1))"),
-    ("Município com vigências sobrepostas", "Atualidade", "pos",
-     "municipio m", "",
-     "EXISTS (SELECT 1 FROM municipio m2 WHERE m2.codigo_ibge = m.codigo_ibge "
-     "AND m2.vigente_de > m.vigente_de "
-     "AND m2.vigente_de <= COALESCE(m.vigente_ate, '9999-12-31'))"),
+    ("Alíquota municipal do IBS diferente da vigente no município de destino", "Atualidade", "pos",
+     "item_nota_fiscal i", AUT_2026,
+     "NOT (i.aliquota_ibs_municipio <=> (SELECT a.aliquota FROM aliquota_ibs_municipal a "
+     "WHERE a.codigo_ibge = i.codigo_ibge_destino "
+     "AND DATE(n.data_emissao) BETWEEN a.vigente_de AND COALESCE(a.vigente_ate, '9999-12-31') "
+     "LIMIT 1))"),
+    ("Alíquota estadual do IBS com vigências sobrepostas", "Atualidade", "pos",
+     "aliquota_ibs_uf a", "",
+     "EXISTS (SELECT 1 FROM aliquota_ibs_uf a2 WHERE a2.uf = a.uf "
+     "AND a2.vigente_de > a.vigente_de "
+     "AND a2.vigente_de <= COALESCE(a.vigente_ate, '9999-12-31'))"),
+    ("Alíquota municipal do IBS com vigências sobrepostas", "Atualidade", "pos",
+     "aliquota_ibs_municipal a", "",
+     "EXISTS (SELECT 1 FROM aliquota_ibs_municipal a2 WHERE a2.codigo_ibge = a.codigo_ibge "
+     "AND a2.vigente_de > a.vigente_de "
+     "AND a2.vigente_de <= COALESCE(a.vigente_ate, '9999-12-31'))"),
 ]
 
 
@@ -382,7 +404,9 @@ def qualidade_dados(conns) -> tuple[pd.DataFrame, pd.DataFrame]:
     return det, resumo
 
 
+# =========================================================================== #
 # 7. Testes de restrição (ACID): tenta gravar dados inválidos e desfaz tudo
+# =========================================================================== #
 def clonar(conn, banco, tabela, onde, alteracoes: dict) -> str:
     """INSERT que copia um registro existente trocando alguns campos."""
     cols = df(conn, "SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=%s "
@@ -416,8 +440,13 @@ TESTES = [
      {"id_split": "999007", "valor_ibs_retido": "valor_pago", "valor_cbs_retido": "1"}),
     ("Crédito de IBS com valor negativo", "Consistência (CHECK)", "pos",
      "credito_fiscal_ibs", "1=1", {"id_credito": "999008", "valor_credito": "-1"}),
-    ("Município com fim de vigência antes do início", "Consistência (CHECK)", "pos",
-     "municipio", "1=1", {"vigente_de": "'2030-01-01'", "vigente_ate": "'2029-12-31'"}),
+    ("Alíquota estadual do IBS com fim de vigência antes do início", "Consistência (CHECK)", "pos",
+     "aliquota_ibs_uf", "1=1", {"vigente_de": "'2030-01-01'", "vigente_ate": "'2029-12-31'"}),
+    ("Alíquota municipal do IBS com município inexistente", "Consistência (FK)", "pos",
+     "aliquota_ibs_municipal", "1=1", {"codigo_ibge": "'0000000'"}),
+    ("Item com município de destino inexistente", "Consistência (FK)", "pos",
+     "item_nota_fiscal", "id_produto IS NOT NULL AND codigo_ibge_destino IS NOT NULL",
+     {"id_item": "999009", "numero_item": "98", "codigo_ibge_destino": "'0000000'"}),
 ]
 
 
@@ -460,6 +489,7 @@ def testes_restricoes(conns) -> pd.DataFrame:
     return pd.DataFrame(linhas)
 
 
+# =========================================================================== #
 def main() -> int:
     conns = {PRE: conectar(PRE), POS: conectar(POS)}
     try:

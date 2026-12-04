@@ -1,0 +1,16 @@
+﻿base;ordem;versao;descricao;script;aplicada_em;tempo_ms;success
+fiscal_pre_reforma;1;001.20261026232411;vitor;V001_20261026232411__vitor.sql;2026-10-26 20:52:44;211;1
+fiscal_pos_reforma;1;001.20261026232411;vitor;V001_20261026232411__vitor.sql;2026-10-28 18:03:40;276;1
+fiscal_pos_reforma;2;2;criar classificacao tributaria;V2__criar_classificacao_tributaria.sql;2026-10-28 18:28:01;83;1
+fiscal_pos_reforma;3;3;criar municipio;V3__criar_municipio.sql;2026-10-28 18:28:01;22;1
+fiscal_pos_reforma;4;4;criar aliquota cbs;V4__criar_aliquota_cbs.sql;2026-10-28 18:28:01;30;1
+fiscal_pos_reforma;5;5;adicionar atributos ibs empresa;V5__adicionar_atributos_ibs_empresa.sql;2026-10-28 18:28:01;126;1
+fiscal_pos_reforma;6;6;adicionar atributos reforma produto servico;V6__adicionar_atributos_reforma_produto_servico.sql;2026-10-28 18:28:01;96;1
+fiscal_pos_reforma;7;7;adicionar codigo ibge cliente;V7__adicionar_codigo_ibge_cliente.sql;2026-10-28 18:28:01;122;1
+fiscal_pos_reforma;8;8;adicionar atributos reforma nota fiscal;V8__adicionar_atributos_reforma_nota_fiscal.sql;2026-10-28 18:28:01;122;1
+fiscal_pos_reforma;9;9;adicionar grupo ub item nota fiscal;V9__adicionar_grupo_ub_item_nota_fiscal.sql;2026-10-28 18:28:02;80;1
+fiscal_pos_reforma;10;10;criar credito fiscal ibs;V10__criar_credito_fiscal_ibs.sql;2026-10-28 18:28:02;34;1
+fiscal_pos_reforma;11;11;criar apuracao ibs cbs;V11__criar_apuracao_ibs_cbs.sql;2026-10-28 18:28:02;30;1
+fiscal_pos_reforma;12;12;criar split payment;V12__criar_split_payment.sql;2026-10-28 18:28:02;21;1
+fiscal_pos_reforma;13;13;flexibilizar campos tributos legados;V13__flexibilizar_campos_tributos_legados.sql;2026-10-28 18:28:02;142;1
+fiscal_pos_reforma;14;14;ampliar artigo lc214 classificacao;V14__ampliar_artigo_lc214_classificacao.sql;2026-10-28 19:08:03;131;1

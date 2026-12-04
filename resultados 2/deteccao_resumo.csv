@@ -1,0 +1,7 @@
+﻿falha,descricao,dimensao_esperada,injetadas,detectadas_quadro20,taxa_quadro20_%,detectadas_com_nova,taxa_com_nova_%,verificacoes_que_detectaram
+F1,Item com cClassTrib errado,Consistência,64,64,100.0,64,100.0,Item de 2026 com cClassTrib diferente do produto
+F2,Alíquota de CBS fora da vigência,Atualidade,64,64,100.0,64,100.0,Alíquota de CBS diferente da vigente na data da nota
+F3,IBS do cabeçalho diferente da soma dos itens,Consistência,25,25,100.0,25,100.0,CBS da nota diferente da soma dos itens; IBS da nota diferente da soma dos itens
+F4,Cliente com município de outra UF,Consistência,10,0,0.0,10,100.0,nenhuma
+F5,Valor da CBS do item com erro de cálculo,Precisão,64,64,100.0,64,100.0,CBS do item diferente de base x alíquota
+F6,Item de 2026 sem município de destino,Completude,64,64,100.0,64,100.0,Alíquota estadual do IBS diferente da vigente na UF de destino; Alíquota municipal do IBS diferente da vigente no município de destino; Item de 2026 sem município de destino

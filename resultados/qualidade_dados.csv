@@ -38,5 +38,7 @@ V2;Precisão;Crédito diferente do IBS do item de origem;300;0;100.0;OK
 V2;Precisão;Retenção do split acima do IBS/CBS da nota;250;0;100.0;OK
 V2;Atualidade;Regime aplicado incompatível com o ano de competência;1000;0;100.0;OK
 V2;Atualidade;Alíquota de CBS diferente da vigente na data da nota;1487;0;100.0;OK
-V2;Atualidade;Alíquota de IBS diferente da referência vigente do município;1487;0;100.0;OK
-V2;Atualidade;Município com vigências sobrepostas;5571;0;100.0;OK
+V2;Atualidade;Alíquota estadual do IBS diferente da vigente na UF de destino;1487;0;100.0;OK
+V2;Atualidade;Alíquota municipal do IBS diferente da vigente no município de destino;1487;0;100.0;OK
+V2;Atualidade;Alíquota estadual do IBS com vigências sobrepostas;27;0;100.0;OK
+V2;Atualidade;Alíquota municipal do IBS com vigências sobrepostas;5571;0;100.0;OK

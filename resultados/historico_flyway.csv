@@ -14,3 +14,5 @@ fiscal_pos_reforma;11;11;criar apuracao ibs cbs;V11__criar_apuracao_ibs_cbs.sql;
 fiscal_pos_reforma;12;12;criar split payment;V12__criar_split_payment.sql;2026-10-28 18:28:02;21;1
 fiscal_pos_reforma;13;13;flexibilizar campos tributos legados;V13__flexibilizar_campos_tributos_legados.sql;2026-10-28 18:28:02;142;1
 fiscal_pos_reforma;14;14;ampliar artigo lc214 classificacao;V14__ampliar_artigo_lc214_classificacao.sql;2026-10-28 19:08:03;131;1
+fiscal_pos_reforma;15;15;separar aliquotas ibs uf municipal;V15__separar_aliquotas_ibs_uf_municipal.sql;2026-12-03 21:56:04;130;1
+fiscal_pos_reforma;16;16;municipio pk simples e fks;V16__municipio_pk_simples_e_fks.sql;2026-12-03 21:56:05;851;1

@@ -1,0 +1,70 @@
+﻿falha,descricao,verificacao,origem,dimensao_verificacao,injetadas,detectadas
+F1,Item com cClassTrib errado,Item sem produto e sem serviço,Quadro 20,Completude,64,0
+F2,Alíquota de CBS fora da vigência,Item sem produto e sem serviço,Quadro 20,Completude,64,0
+F5,Valor da CBS do item com erro de cálculo,Item sem produto e sem serviço,Quadro 20,Completude,64,0
+F6,Item de 2026 sem município de destino,Item sem produto e sem serviço,Quadro 20,Completude,64,0
+F1,Item com cClassTrib errado,Item com produto e serviço ao mesmo tempo,Quadro 20,Consistência,64,0
+F2,Alíquota de CBS fora da vigência,Item com produto e serviço ao mesmo tempo,Quadro 20,Consistência,64,0
+F5,Valor da CBS do item com erro de cálculo,Item com produto e serviço ao mesmo tempo,Quadro 20,Consistência,64,0
+F6,Item de 2026 sem município de destino,Item com produto e serviço ao mesmo tempo,Quadro 20,Consistência,64,0
+F3,IBS do cabeçalho diferente da soma dos itens,Chave de acesso fora do padrão de 44 dígitos,Quadro 20,Precisão,25,0
+F1,Item com cClassTrib errado,ICMS do item diferente de base x alíquota,Quadro 20,Precisão,64,0
+F2,Alíquota de CBS fora da vigência,ICMS do item diferente de base x alíquota,Quadro 20,Precisão,64,0
+F5,Valor da CBS do item com erro de cálculo,ICMS do item diferente de base x alíquota,Quadro 20,Precisão,64,0
+F6,Item de 2026 sem município de destino,ICMS do item diferente de base x alíquota,Quadro 20,Precisão,64,0
+F1,Item com cClassTrib errado,PIS do item diferente de (valor - ICMS) x alíquota,Quadro 20,Precisão,64,0
+F2,Alíquota de CBS fora da vigência,PIS do item diferente de (valor - ICMS) x alíquota,Quadro 20,Precisão,64,0
+F5,Valor da CBS do item com erro de cálculo,PIS do item diferente de (valor - ICMS) x alíquota,Quadro 20,Precisão,64,0
+F6,Item de 2026 sem município de destino,PIS do item diferente de (valor - ICMS) x alíquota,Quadro 20,Precisão,64,0
+F3,IBS do cabeçalho diferente da soma dos itens,ICMS da nota diferente da soma dos itens,Quadro 20,Consistência,25,0
+F4,Cliente com município de outra UF,Cliente sem código IBGE,Quadro 20,Completude,10,0
+F3,IBS do cabeçalho diferente da soma dos itens,Nota sem regime aplicado ou ano de competência,Quadro 20,Completude,25,0
+F1,Item com cClassTrib errado,Item de 2026 sem cClassTrib,Quadro 20,Completude,64,0
+F2,Alíquota de CBS fora da vigência,Item de 2026 sem cClassTrib,Quadro 20,Completude,64,0
+F5,Valor da CBS do item com erro de cálculo,Item de 2026 sem cClassTrib,Quadro 20,Completude,64,0
+F6,Item de 2026 sem município de destino,Item de 2026 sem cClassTrib,Quadro 20,Completude,64,0
+F1,Item com cClassTrib errado,Item de 2026 sem município de destino,Quadro 20,Completude,64,0
+F2,Alíquota de CBS fora da vigência,Item de 2026 sem município de destino,Quadro 20,Completude,64,0
+F5,Valor da CBS do item com erro de cálculo,Item de 2026 sem município de destino,Quadro 20,Completude,64,0
+F6,Item de 2026 sem município de destino,Item de 2026 sem município de destino,Quadro 20,Completude,64,64
+F4,Cliente com município de outra UF,Cliente com município inexistente,Quadro 20,Consistência,10,0
+F1,Item com cClassTrib errado,Item com município de destino inexistente,Quadro 20,Consistência,64,0
+F2,Alíquota de CBS fora da vigência,Item com município de destino inexistente,Quadro 20,Consistência,64,0
+F5,Valor da CBS do item com erro de cálculo,Item com município de destino inexistente,Quadro 20,Consistência,64,0
+F6,Item de 2026 sem município de destino,Item com município de destino inexistente,Quadro 20,Consistência,64,0
+F1,Item com cClassTrib errado,Alíquota IBS total diferente de estadual + municipal,Quadro 20,Consistência,64,0
+F2,Alíquota de CBS fora da vigência,Alíquota IBS total diferente de estadual + municipal,Quadro 20,Consistência,64,0
+F5,Valor da CBS do item com erro de cálculo,Alíquota IBS total diferente de estadual + municipal,Quadro 20,Consistência,64,0
+F6,Item de 2026 sem município de destino,Alíquota IBS total diferente de estadual + municipal,Quadro 20,Consistência,64,0
+F3,IBS do cabeçalho diferente da soma dos itens,IBS da nota diferente da soma dos itens,Quadro 20,Consistência,25,25
+F3,IBS do cabeçalho diferente da soma dos itens,CBS da nota diferente da soma dos itens,Quadro 20,Consistência,25,3
+F1,Item com cClassTrib errado,Imposto Seletivo cobrado em item não sujeito,Quadro 20,Consistência,64,0
+F2,Alíquota de CBS fora da vigência,Imposto Seletivo cobrado em item não sujeito,Quadro 20,Consistência,64,0
+F5,Valor da CBS do item com erro de cálculo,Imposto Seletivo cobrado em item não sujeito,Quadro 20,Consistência,64,0
+F6,Item de 2026 sem município de destino,Imposto Seletivo cobrado em item não sujeito,Quadro 20,Consistência,64,0
+F1,Item com cClassTrib errado,Item de 2026 com cClassTrib diferente do produto,Quadro 20,Consistência,64,64
+F2,Alíquota de CBS fora da vigência,Item de 2026 com cClassTrib diferente do produto,Quadro 20,Consistência,64,0
+F5,Valor da CBS do item com erro de cálculo,Item de 2026 com cClassTrib diferente do produto,Quadro 20,Consistência,64,0
+F6,Item de 2026 sem município de destino,Item de 2026 com cClassTrib diferente do produto,Quadro 20,Consistência,64,0
+F1,Item com cClassTrib errado,IBS do item diferente de base x alíquota,Quadro 20,Precisão,64,0
+F2,Alíquota de CBS fora da vigência,IBS do item diferente de base x alíquota,Quadro 20,Precisão,64,0
+F5,Valor da CBS do item com erro de cálculo,IBS do item diferente de base x alíquota,Quadro 20,Precisão,64,0
+F6,Item de 2026 sem município de destino,IBS do item diferente de base x alíquota,Quadro 20,Precisão,64,0
+F1,Item com cClassTrib errado,CBS do item diferente de base x alíquota,Quadro 20,Precisão,64,0
+F2,Alíquota de CBS fora da vigência,CBS do item diferente de base x alíquota,Quadro 20,Precisão,64,0
+F5,Valor da CBS do item com erro de cálculo,CBS do item diferente de base x alíquota,Quadro 20,Precisão,64,64
+F6,Item de 2026 sem município de destino,CBS do item diferente de base x alíquota,Quadro 20,Precisão,64,0
+F3,IBS do cabeçalho diferente da soma dos itens,Regime aplicado incompatível com o ano de competência,Quadro 20,Atualidade,25,0
+F1,Item com cClassTrib errado,Alíquota de CBS diferente da vigente na data da nota,Quadro 20,Atualidade,64,0
+F2,Alíquota de CBS fora da vigência,Alíquota de CBS diferente da vigente na data da nota,Quadro 20,Atualidade,64,64
+F5,Valor da CBS do item com erro de cálculo,Alíquota de CBS diferente da vigente na data da nota,Quadro 20,Atualidade,64,0
+F6,Item de 2026 sem município de destino,Alíquota de CBS diferente da vigente na data da nota,Quadro 20,Atualidade,64,0
+F1,Item com cClassTrib errado,Alíquota estadual do IBS diferente da vigente na UF de destino,Quadro 20,Atualidade,64,0
+F2,Alíquota de CBS fora da vigência,Alíquota estadual do IBS diferente da vigente na UF de destino,Quadro 20,Atualidade,64,0
+F5,Valor da CBS do item com erro de cálculo,Alíquota estadual do IBS diferente da vigente na UF de destino,Quadro 20,Atualidade,64,0
+F6,Item de 2026 sem município de destino,Alíquota estadual do IBS diferente da vigente na UF de destino,Quadro 20,Atualidade,64,64
+F1,Item com cClassTrib errado,Alíquota municipal do IBS diferente da vigente no município de destino,Quadro 20,Atualidade,64,0
+F2,Alíquota de CBS fora da vigência,Alíquota municipal do IBS diferente da vigente no município de destino,Quadro 20,Atualidade,64,0
+F5,Valor da CBS do item com erro de cálculo,Alíquota municipal do IBS diferente da vigente no município de destino,Quadro 20,Atualidade,64,0
+F6,Item de 2026 sem município de destino,Alíquota municipal do IBS diferente da vigente no município de destino,Quadro 20,Atualidade,64,64
+F4,Cliente com município de outra UF,Cliente com UF diferente da UF do município,nova,Consistência,10,10

@@ -10,6 +10,8 @@ V2;Cliente com município inexistente;Consistência (FK);rejeitado;1452: Cannot 
 V2;Produto com cClassTrib inexistente;Consistência (FK);rejeitado;1452: Cannot add or update a child row: a foreign key constraint fails (`fiscal_pos_reforma`.`produto`, CONSTRAINT `fk_produto_classificacao_tributaria` FOREIGN KEY (`codigo_class_trib`) REFERENCES `classificacao_tributaria` (`codigo`))
 V2;Split com retenção maior que o valor pago;Consistência (CHECK);rejeitado;3819: Check constraint 'chk_split_retencao' is violated.
 V2;Crédito de IBS com valor negativo;Consistência (CHECK);rejeitado;3819: Check constraint 'chk_credito_valor' is violated.
-V2;Município com fim de vigência antes do início;Consistência (CHECK);rejeitado;3819: Check constraint 'chk_municipio_vigencia' is violated.
+V2;Alíquota estadual do IBS com fim de vigência antes do início;Consistência (CHECK);rejeitado;3819: Check constraint 'chk_ibs_uf_vigencia' is violated.
+V2;Alíquota municipal do IBS com município inexistente;Consistência (FK);rejeitado;1452: Cannot add or update a child row: a foreign key constraint fails (`fiscal_pos_reforma`.`aliquota_ibs_municipal`, CONSTRAINT `fk_aliq_ibs_municipio` FOREIGN KEY (`codigo_ibge`) REFERENCES `municipio` (`codigo_ibge`))
+V2;Item com município de destino inexistente;Consistência (FK);rejeitado;1452: Cannot add or update a child row: a foreign key constraint fails (`fiscal_pos_reforma`.`item_nota_fiscal`, CONSTRAINT `fk_item_municipio_destino` FOREIGN KEY (`codigo_ibge_destino`) REFERENCES `municipio` (`codigo_ibge`))
 V1;Nota válida + item inválido na mesma transação;Atomicidade (ROLLBACK);preservada (nada gravado);
 V2;Nota válida + item inválido na mesma transação;Atomicidade (ROLLBACK);preservada (nada gravado);

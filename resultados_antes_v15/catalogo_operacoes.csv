@@ -1,0 +1,41 @@
+﻿entidade;atributo_ou_elemento;categoria;detalhe
+ALIQUOTA_CBS;(entidade nova, 5 atributos);Aditiva;Nova tabela
+APURACAO_IBS_CBS;(entidade nova, 13 atributos);Aditiva;Nova tabela
+CLASSIFICACAO_TRIBUTARIA;(entidade nova, 4 atributos);Aditiva;Nova tabela
+CREDITO_FISCAL_IBS;(entidade nova, 10 atributos);Aditiva;Nova tabela
+MUNICIPIO;(entidade nova, 6 atributos);Aditiva;Nova tabela
+SPLIT_PAYMENT;(entidade nova, 9 atributos);Aditiva;Nova tabela
+CLIENTE;codigo_ibge;Aditiva;Novo atributo char(7) (obrigatório)
+EMPRESA;inscricao_ibs;Aditiva;Novo atributo varchar(30) (opcional)
+EMPRESA;codigo_ibge;Aditiva;Novo atributo char(7) (obrigatório)
+ITEM_NOTA_FISCAL;cst_icms;Modificação;obrigatório -> opcional
+ITEM_NOTA_FISCAL;cst_pis;Modificação;obrigatório -> opcional
+ITEM_NOTA_FISCAL;cst_cofins;Modificação;obrigatório -> opcional
+ITEM_NOTA_FISCAL;codigo_class_trib;Aditiva;Novo atributo varchar(10) (opcional)
+ITEM_NOTA_FISCAL;cst_ibs;Aditiva;Novo atributo char(3) (opcional)
+ITEM_NOTA_FISCAL;aliquota_ibs_estado;Aditiva;Novo atributo decimal(7,4) (opcional)
+ITEM_NOTA_FISCAL;aliquota_ibs_municipio;Aditiva;Novo atributo decimal(7,4) (opcional)
+ITEM_NOTA_FISCAL;aliquota_ibs_total;Aditiva;Novo atributo decimal(7,4) (obrigatório)
+ITEM_NOTA_FISCAL;valor_ibs;Aditiva;Novo atributo decimal(15,2) (obrigatório)
+ITEM_NOTA_FISCAL;base_calculo_ibs;Aditiva;Novo atributo decimal(15,2) (obrigatório)
+ITEM_NOTA_FISCAL;codigo_ibge_destino;Aditiva;Novo atributo char(7) (opcional)
+ITEM_NOTA_FISCAL;aliquota_cbs;Aditiva;Novo atributo decimal(7,4) (obrigatório)
+ITEM_NOTA_FISCAL;valor_cbs;Aditiva;Novo atributo decimal(15,2) (obrigatório)
+ITEM_NOTA_FISCAL;base_calculo_cbs;Aditiva;Novo atributo decimal(15,2) (obrigatório)
+ITEM_NOTA_FISCAL;sujeito_is;Aditiva;Novo atributo tinyint(1) (obrigatório)
+ITEM_NOTA_FISCAL;aliquota_is;Aditiva;Novo atributo decimal(7,4) (obrigatório)
+ITEM_NOTA_FISCAL;valor_is;Aditiva;Novo atributo decimal(15,2) (obrigatório)
+NOTA_FISCAL;regime_aplicado;Aditiva;Novo atributo enum('PRE_REFORMA','TRANSICAO','POS_REFORMA') (obrigatório)
+NOTA_FISCAL;ano_competencia;Aditiva;Novo atributo smallint unsigned (obrigatório)
+NOTA_FISCAL;valor_ibs;Aditiva;Novo atributo decimal(15,2) (obrigatório)
+NOTA_FISCAL;valor_cbs;Aditiva;Novo atributo decimal(15,2) (obrigatório)
+NOTA_FISCAL;valor_is;Aditiva;Novo atributo decimal(15,2) (obrigatório)
+PRODUTO;codigo_class_trib;Aditiva;Novo atributo varchar(10) (opcional)
+PRODUTO;sujeito_is;Aditiva;Novo atributo tinyint(1) (obrigatório)
+PRODUTO;aliquota_is;Aditiva;Novo atributo decimal(7,4) (obrigatório)
+SERVICO;codigo_lc116;Modificação;obrigatório -> opcional
+SERVICO;codigo_class_trib;Aditiva;Novo atributo varchar(10) (opcional)
+CLIENTE;fk_cliente_municipio;Aditiva;Nova restrição FOREIGN KEY
+ITEM_NOTA_FISCAL;fk_item_classificacao_tributaria;Aditiva;Nova restrição FOREIGN KEY
+PRODUTO;fk_produto_classificacao_tributaria;Aditiva;Nova restrição FOREIGN KEY
+SERVICO;fk_servico_classificacao_tributaria;Aditiva;Nova restrição FOREIGN KEY

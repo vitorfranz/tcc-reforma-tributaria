@@ -70,22 +70,22 @@ ALTER TABLE nota_fiscal
 
 ALTER TABLE servico
   DROP COLUMN codigo_lc116,
-  DROP COLUMN aliquota_iss;       -- 2 operações
-
-DROP TABLE apuracao_icms;         -- 1 operação
+  DROP COLUMN aliquota_iss;       -- 2 operaçõeswwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwqwwwwwwwwwwwwqwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwww
+DROP TABLE apuracao_icms;         -- 1 operaçãowwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
 DROP TABLE apuracao_pis_cofins;   -- 1 operação
 
 
 -- PASSO 3 — Verificações DEPOIS da remoção
-SELECT COUNT(*) AS entidades
+SELECT COUNT(*) AS entidadeswwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
 FROM information_schema.tables
 WHERE table_schema = 'fiscal_substituicao'
   AND table_type = 'BASE TABLE'
-  AND table_name <> 'flyway_schema_history';
+  AND table_name <> 'flyway_schema_history';wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdwwwwwwwwwwwwwwwwwswwwwwwwwwwwwwwwwwwwwwwwww
 
 SELECT COUNT(*) AS atributos
 FROM information_schema.columns
-WHERE table_schema = 'fiscal_substituicao'
+WHERE table_schema = 'fiscal_substituicao'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
   AND table_name <> 'flyway_schema_history';
 
 SELECT constraint_type, COUNT(*) AS total
